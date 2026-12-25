@@ -5,18 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow" />
   <title>DIMEC Halle – Materialfluss</title>
-  <script type="module" crossorigin src="./assets/fluss-CcYIArQn.js"></script>
+  <script type="module" crossorigin src="./assets/fluss-7iaudFss.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/preload-helper-DGh8o_Ye.js">
-  <link rel="modulepreload" crossorigin href="./assets/szene-Cx8KwIE9.js">
+  <link rel="modulepreload" crossorigin href="./assets/szene-DVLX7-w6.js">
   <link rel="stylesheet" crossorigin href="./assets/preload-helper-CCdkvRQ8.css">
-  <link rel="stylesheet" crossorigin href="./assets/fluss-Dw7qsgkm.css">
+  <link rel="stylesheet" crossorigin href="./assets/fluss-C84dSWPd.css">
 </head>
 <body>
-  <header id="fkopf"><h1>DIMEC Materialfluss</h1><span id="modus">lädt …</span><span id="stand"></span><button id="abmelden" hidden>Abmelden</button></header>
-  <main id="fbuehne"><canvas id="szene"></canvas><div id="labels"></div></main>
-  <nav id="tabs"><button data-tab="maschinen">Maschinen</button><button data-tab="lager">Lager</button><button data-tab="eingang">Eingang</button><button data-tab="artikel">Artikel</button><button data-tab="detail">Detail</button></nav>
-  <aside id="blatt"><input id="suche" type="search" placeholder="Artikel, WA, Bestellung, Lieferant" /><div id="inhalt"></div></aside>
-  <footer id="leiste-zeit"><button id="zurueck">‹</button><button id="play">▶</button><button id="vor">›</button><input id="regler" type="range" min="0" max="0" value="0" aria-label="Zeitverlauf" /><span id="zeit"></span><select id="bereich" aria-label="Zeitraum"></select></footer>
+  <header id="fkopf">
+    <h1>Materialfluss</h1>
+    <span id="modus">lädt …</span>
+    <span id="zeit-kopf"></span>
+    <button id="menue-knopf" class="rund" aria-label="Menü" aria-expanded="false">☰</button>
+    <div id="menue" hidden>
+      <p id="stand"></p>
+      <label for="bereich">Zeitraum Verlauf</label>
+      <select id="bereich" aria-label="Zeitraum"></select>
+      <p class="hinweis">FileMaker liefert Buchungen, keine Maschinensignale: «in Arbeit» heisst am Buchungstag auf dieser Maschine gebucht, Los noch nicht fertig. Spätere Gänge zählen frühere als durchlaufen.</p>
+      <button id="verlauf-knopf" type="button">Verlauf abspielen (Zeitleiste)</button>
+      <button id="abmelden" hidden>Abmelden</button>
+    </div>
+  </header>
+  <main id="fbuehne">
+    <canvas id="szene"></canvas><div id="labels"></div>
+    <button id="ansicht-reset" class="rund" aria-label="Ganze Halle zeigen" title="Ganze Halle">⤢</button>
+  </main>
+  <aside id="blatt" data-stufe="zu">
+    <div id="griff" aria-label="Liste grösser/kleiner"><span></span></div>
+    <nav id="filter" aria-label="Filter">
+      <button data-filter="uebersicht">Übersicht</button><button data-filter="maschinen">Maschinen</button><button data-filter="zone:zwischenlager">Zwischenlager</button><button data-filter="zone:materiallager">Material</button><button data-filter="zone:fertiglager">Fertig</button><button data-filter="eingang">Eingang</button>
+    </nav>
+    <div id="suchzeile"><input id="suche" type="search" placeholder="Suche: Artikel, Los, WA, Bestellung" autocomplete="off" enterkeyhint="search" /></div>
+    <div id="nav" hidden><button id="zurueck-knopf" aria-label="Zurück">‹ Zurück</button><span id="nav-titel"></span></div>
+    <div id="inhalt"></div>
+  </aside>
+  <footer id="leiste-zeit"><button id="play" class="rund" aria-label="Verlauf abspielen">▶</button><input id="regler" type="range" min="0" max="0" value="0" aria-label="Zeitverlauf" /><span id="zeit"></span></footer>
   <section id="anmelden" hidden>
     <form id="anmelde-form" method="post" action="#" autocomplete="on">
       <h2>DIMEC Materialfluss</h2>
